@@ -1,5 +1,7 @@
 source 'https://rubygems.org'
 
+ruby file: '.ruby-version'
+
 gem 'algorithms'
 gem 'connection_pool'
 gem 'google-protobuf'

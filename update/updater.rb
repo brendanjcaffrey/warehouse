@@ -93,7 +93,7 @@ module Update
     end
 
     def flatten_updates(updates)
-      updates.map { [_1.trackId, _1.value] }
+      updates.map { [it.trackId, it.value] }
     end
 
     def play_updates(plays)

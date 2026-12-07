@@ -15,7 +15,7 @@ command = TTY::Command.new
 # launch the export app headless and tail its log until it reports success or
 # failure. shared by export:run (which builds first) and export:run_prebuilt.
 def run_export_app
-  extra_args = Rake.application.top_level_tasks.any? { _1.include?('fast') } ? ' --fast' : ''
+  extra_args = Rake.application.top_level_tasks.any? { it.include?('fast') } ? ' --fast' : ''
 
   unless File.exist?(EXPORT_APP)
     warn "Unable to find the Warehouse Export app at #{EXPORT_APP}, did `rake export:build` succeed?"
@@ -52,7 +52,7 @@ def run_export_app
       no_changes = false
       contents = File.read(outfile)
       if contents.include?('Export finished successfully')
-        puts(contents.lines.reject { _1.include?('tracks processed:') })
+        puts(contents.lines.reject { it.include?('tracks processed:') })
         exit(0)
       elsif contents.include?('Failed to export')
         warn 'Export failed!'

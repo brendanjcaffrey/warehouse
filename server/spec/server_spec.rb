@@ -1261,8 +1261,8 @@ describe 'Warehouse Server' do
       expect(track.lyrics.bytes).to eq(lyrics_text.bytes)
       expect(track.comments.bytes).to eq(comments_text.bytes)
       updates = pending_text
-      expect(updates.lyrics.map { [_1.trackId, _1.value.bytes] }).to eq([[track_id1, lyrics_text.bytes]])
-      expect(updates.comments.map { [_1.trackId, _1.value.bytes] }).to eq([[track_id1, comments_text.bytes]])
+      expect(updates.lyrics.map { [it.trackId, it.value.bytes] }).to eq([[track_id1, lyrics_text.bytes]])
+      expect(updates.comments.map { [it.trackId, it.value.bytes] }).to eq([[track_id1, comments_text.bytes]])
       DB_POOL.with do |conn|
         allow(PG).to receive(:connect).and_return(conn)
         database = Update::Database.new(TEST_CONFIG.database_username, TEST_CONFIG.database_password, TEST_CONFIG.database_name)
@@ -1381,7 +1381,7 @@ describe 'Warehouse Server' do
       DB_POOL.with do |conn|
         conn.exec('ALTER TABLE comments_updates DROP CONSTRAINT IF EXISTS reject_atomic')
         conn.exec('ALTER TABLE export_finished DROP CONSTRAINT IF EXISTS reject_atomic')
-        tables = %w[tracks artists albums genres export_finished plays] + pending_columns.keys.map { "#{_1}_updates" }
+        tables = %w[tracks artists albums genres export_finished plays] + pending_columns.keys.map { "#{it}_updates" }
         conn.exec("TRUNCATE #{tables.join(', ')} RESTART IDENTITY")
         conn.exec('BEGIN')
       end
@@ -1392,7 +1392,7 @@ describe 'Warehouse Server' do
     end
 
     def metadata_snapshot
-      tables = %w[tracks artists albums genres export_finished plays] + pending_columns.keys.map { "#{_1}_updates" }
+      tables = %w[tracks artists albums genres export_finished plays] + pending_columns.keys.map { "#{it}_updates" }
       DB_POOL.with { |conn| tables.to_h { |table| [table, conn.exec("SELECT * FROM #{table} ORDER BY 1").to_a] } }
     end
 
@@ -1421,9 +1421,9 @@ describe 'Warehouse Server' do
       expect(track).to include('name' => all_fields.name, 'year' => '2026', 'start' => '0', 'finish' => '0', 'rating' => '0',
                                'artwork_filename' => '__artwork.png', 'lyrics' => all_fields.lyrics, 'comments' => all_fields.comments)
       expect(track['artist_id']).to eq(track['album_artist_id'])
-      expect(snapshot['artists'].map { _1['name'] }).to contain_exactly('test_artist', 'shared new artist')
-      expect(snapshot['albums'].find { _1['id'] == track['album_id'] }['name']).to eq('new album')
-      expect(snapshot['genres'].find { _1['id'] == track['genre_id'] }['name']).to eq('new genre')
+      expect(snapshot['artists'].map { it['name'] }).to contain_exactly('test_artist', 'shared new artist')
+      expect(snapshot['albums'].find { it['id'] == track['album_id'] }['name']).to eq('new album')
+      expect(snapshot['genres'].find { it['id'] == track['genre_id'] }['name']).to eq('new genre')
       pending_columns.each do |field, column|
         pending = snapshot["#{field}_updates"]
         expect(pending.length).to eq(1)

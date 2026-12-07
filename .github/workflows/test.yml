@@ -22,9 +22,7 @@ jobs:
         sudo -u postgres psql --command="CREATE USER ci PASSWORD 'ci' SUPERUSER" --command="\du"
         sudo -u postgres psql --command="CREATE DATABASE warehouse_test WITH OWNER=ci" --command="\du"
 
-    - uses: ruby/setup-ruby@19a9babd0096de1a2aa716cac395f01253934999
-      with:
-        ruby-version: 3.3.4
+    - uses: ruby/setup-ruby@f9c4492e86def3e644ab32a0ef185eda5b0c20d0
 
     - uses: actions/setup-node@efcb663fc60e97218a2b2d6d827f7830f164739e
       with:
@@ -32,9 +30,7 @@ jobs:
 
     - name: bundle
       id: bundle
-      run: |
-        gem install bundler
-        bundle install --jobs 4 --retry 3
+      run: bundle install --jobs 4 --retry 3
 
     - name: npm ci
       run: cd web && npm ci

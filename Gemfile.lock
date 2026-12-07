@@ -7,12 +7,15 @@ GEM
     bigdecimal (3.1.8)
     connection_pool (2.5.3)
     diff-lcs (1.5.1)
-    google-protobuf (4.29.1)
+    google-protobuf (4.36.2)
       bigdecimal
-      rake (>= 13)
-    google-protobuf (4.29.1-arm64-darwin)
+      rake (~> 13.3)
+    google-protobuf (4.36.2-arm64-darwin)
       bigdecimal
-      rake (>= 13)
+      rake (~> 13.3)
+    google-protobuf (4.36.2-x86_64-linux-gnu)
+      bigdecimal
+      rake (~> 13.3)
     json (2.21.2)
     jwt (3.2.0)
       base64
@@ -23,7 +26,7 @@ GEM
     mustermann (3.0.4)
       ruby2_keywords (~> 0.0.1)
     nio4r (2.7.5)
-    openssl (3.3.2)
+    openssl (4.0.2)
     parallel (2.1.0)
     parser (3.3.11.1)
       ast (~> 2.4.1)
@@ -48,7 +51,7 @@ GEM
     rackup (2.2.1)
       rack (>= 3)
     rainbow (3.1.1)
-    rake (13.2.1)
+    rake (13.4.2)
     regexp_parser (2.12.0)
     require_all (3.0.0)
     rspec (3.13.0)
@@ -110,6 +113,7 @@ GEM
 PLATFORMS
   arm64-darwin-23
   ruby
+  x86_64-linux-gnu
 
 DEPENDENCIES
   algorithms
@@ -131,5 +135,8 @@ DEPENDENCIES
   sinatra-contrib
   tty-command
 
+RUBY VERSION
+  ruby 4.0.10
+
 BUNDLED WITH
-   2.5.11
+  4.0.20
